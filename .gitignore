@@ -3,3 +3,4 @@ agent-journal/
 **/output.log
 **/mr-out-*
 **/mr-[0-9]*
+**/*.log
