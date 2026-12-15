@@ -1,28 +1,30 @@
-# distributed systems in Go
+# Distributed Systems in Go
 
-MIT 6.5840 / 6.824 labs, collected in one place with full Git history.
+MIT 6.5840 / 6.824 labs consolidated into one repository with full Git history. Read the project write-up at [loganhutcheson.com/2026/10/31/distributed-systems.html](https://loganhutcheson.com/2026/10/31/distributed-systems.html).
 
-| lab | focus | status |
+| Lab | Focus | Status |
 | --- | --- | --- |
-| [key/value server](kv-server/) | RPC, retries, duplicate-request handling | race-enabled test suite passes |
-| [MapReduce](map-reduce/) | workers, scheduling, partitioning, timeout reassignment | full `test-mr.sh` suite passes |
-| [Raft](raft/) | elections (3A), replication (3B), persistence (3C), snapshots (3D) | all 28 tests pass under `-race` |
+| [kv-server](kv-server/) | Linearizable RPC `Get`/`Put`/`Append`, retries, duplicate suppression | Race-enabled suite passes |
+| [map-reduce](map-reduce/) | Workers, task scheduling, partitioning, timeout reassignment | Full `test-mr.sh` suite passes |
+| [raft](raft/) | Leader election (3A), log replication (3B), persistence (3C), snapshots (3D) | All 28 tests pass under `-race` |
 
-## checks
+Also includes [`an_ode_to_agents_revised.txt`](an_ode_to_agents_revised.txt), a short reflection comparing agentic development on Raft across 2025 and 2026.
 
-run inside each lab’s `src/` directory:
+## Verification
+
+Run inside each lab's `src/` directory:
 
 ```sh
-# key/value server
-go test -race ./kvsrv -count=1
+# Key/value server
+cd kv-server/src && go test -race ./kvsrv -count=1
+
+# MapReduce (requires Go plugin support)
+cd map-reduce/src/main && bash test-mr.sh
+
 # Raft (3A–3D)
-cd raft && go test -race -count=1
-# MapReduce: requires Go plugin support
-cd main && bash test-mr.sh
+cd raft/src/raft && go test -race -count=1
 ```
 
-## attribution
+## Attribution
 
-[MIT labs](https://pdos.csail.mit.edu/6.824/) supply the scaffolding and test harnesses. my implementations live in `raft/src/raft/raft.go`, `kv-server/src/kvsrv/`, and `map-reduce/src/mr/`.
-
-the original repositories remain archived. these are learning projects, not production services.
+Scaffolding and test harnesses come from [MIT 6.824 / 6.5840](https://pdos.csail.mit.edu/6.824/). My implementations live in `kv-server/src/kvsrv/`, `map-reduce/src/mr/`, and `raft/src/raft/raft.go`. The original standalone repositories remain archived as read-only history; these are learning implementations, not production services.
